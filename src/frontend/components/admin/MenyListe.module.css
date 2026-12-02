@@ -27,8 +27,9 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: 0.5rem;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #9c7eee;
 }
 
 .rett {
@@ -36,8 +37,6 @@
   align-items: center;
   gap: 1rem;
   padding: 0.5rem 1rem;
-  border-radius: 6px;
-  background-color: #9c7eee;
   color: #2b1452;
 }
 
@@ -74,5 +73,8 @@
   cursor: pointer;
 }
 
-
+/* Strek bare mellom rettene. En rett som kommer rett etter en annen rett */
+.rett + .rett {
+  border-top: 1px solid rgba(43, 20, 82, 0.3);
+}
 
