@@ -1,0 +1,117 @@
+// Testdata med samme form som API (se src/backend/models/Dish.ts og ScheduleEntry.ts).
+
+// Byttes ut med fetch fra /api/admin/... når databasen kjører på PC-en.
+
+export const retter = [
+  {
+    id: 1,
+    name: "Lasagne",
+    description: null,
+    price: "89.00",
+    allergens: [
+      { id: 1, name: "Gluten" },
+      { id: 2, name: "Melk" },
+      { id: 3, name: "Egg" },
+    ],
+  },
+  {
+    id: 2,
+    name: "Fiskesuppe",
+    description: null,
+    price: "79.00",
+    allergens: [
+      { id: 4, name: "Fisk" },
+      { id: 2, name: "Melk" },
+    ],
+  },
+  {
+    id: 3,
+    name: "Kyllingwok",
+    description: null,
+    price: "95.00",
+    allergens: [
+      { id: 5, name: "Soya" },
+      { id: 1, name: "Gluten" },
+      { id: 6, name: "Sesam" },
+    ],
+  },
+  {
+    id: 4,
+    name: "Taco",
+    description: null,
+    price: "89.00",
+    allergens: [
+      { id: 1, name: "Gluten" },
+      { id: 2, name: "Melk" },
+    ],
+  },
+  {
+    id: 5,
+    name: "Pizza",
+    description: null,
+    price: "85.00",
+    allergens: [
+      { id: 1, name: "Gluten" },
+      { id: 2, name: "Melk" },
+    ],
+  },
+  {
+    id: 6,
+    name: "Grønnsakssuppe",
+    description: null,
+    price: "69.50",
+    allergens: [{ id: 7, name: "Selleri" }],
+  },
+];
+
+// Hvilke dager rettene serveres (weekday: 1 = mandag ... 7 = søndag)
+export const retterPlan = [
+  { scheduledId: 1, itemId: 1, name: "Lasagne", weekday: 1 },
+  { scheduledId: 2, itemId: 2, name: "Fiskesuppe", weekday: 2 },
+  { scheduledId: 3, itemId: 3, name: "Kyllingwok", weekday: 3 },
+  { scheduledId: 4, itemId: 6, name: "Grønnsakssuppe", weekday: 3 },
+  { scheduledId: 5, itemId: 4, name: "Taco", weekday: 4 },
+  { scheduledId: 6, itemId: 5, name: "Pizza", weekday: 5 },
+];
+
+
+// Hot snacks, samme form som API (HotSnack.ts)
+export const hotSnacks = [
+  {
+    id: 1,
+    name: "Toast skinke og ost",
+    description: null,
+    price: "45.00",
+    allergens: [{ id: 1, name: "Gluten" }, { id: 2, name: "Melk" }],
+  },
+  {
+    id: 2,
+    name: "Pizzabit",
+    description: null,
+    price: "35.00",
+    allergens: [{ id: 1, name: "Gluten" }, { id: 2, name: "Melk" }],
+  },
+  {
+    id: 3,
+    name: "Pølse i brød",
+    description: null,
+    price: "30.00",
+    allergens: [{ id: 1, name: "Gluten" }, { id: 2, name: "Melk" }],
+  },
+];
+
+// Hvilke dager hot snacks serveres (weekday: 1 = mandag ... 7 = søndag)
+export const hotSnackPlan = [
+  { scheduledId: 1, itemId: 1, name: "Toast skinke og ost", weekday: 1 },
+  { scheduledId: 2, itemId: 1, name: "Toast skinke og ost", weekday: 2 },
+  { scheduledId: 3, itemId: 1, name: "Toast skinke og ost", weekday: 3 },
+  { scheduledId: 4, itemId: 1, name: "Toast skinke og ost", weekday: 4 },
+  { scheduledId: 5, itemId: 1, name: "Toast skinke og ost", weekday: 5 },
+  { scheduledId: 6, itemId: 2, name: "Pizzabit", weekday: 1 },
+  { scheduledId: 7, itemId: 2, name: "Pizzabit", weekday: 3 },
+  { scheduledId: 8, itemId: 2, name: "Pizzabit", weekday: 5 },
+  { scheduledId: 9, itemId: 3, name: "Pølse i brød", weekday: 2 },
+  { scheduledId: 10, itemId: 3, name: "Pølse i brød", weekday: 4 },
+];
+
+

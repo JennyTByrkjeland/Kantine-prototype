@@ -1,4 +1,5 @@
 import Rett from "./Rett";
+import { formaterPris } from "@/src/frontend/lib/format";
 import classes from "./Retter.module.css";
 
 function Retter({ retter, tomTekst = "Ingen meny i dag" }) {
@@ -13,9 +14,9 @@ function Retter({ retter, tomTekst = "Ingen meny i dag" }) {
       {retter.map((rett) => (
         <Rett
           key={rett.id}
-          navn={rett.navn}
-          pris={rett.pris}
-          allergener={rett.allergener}
+          navn={rett.name}
+          pris={formaterPris(rett.price)}
+          allergener={rett.allergens.map((allergen) => allergen.name)}
         />
       ))}
     </ul>

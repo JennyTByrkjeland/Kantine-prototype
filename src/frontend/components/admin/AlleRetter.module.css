@@ -1,0 +1,87 @@
+.boks {
+  width: 40rem;
+  max-width: 100%;
+  margin: 2rem auto;
+  padding: 1rem;
+  border-radius: 6px;
+  background-color: #1c1530;
+}
+
+.topp {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.5rem;
+}
+
+.topp h2 {
+  margin: 0;
+  color: #eadbfb;
+}
+
+.antall {
+  margin: 0;
+  color: #a89cc0;
+}
+
+.tom {
+  margin: 0;
+  color: #a89cc0;
+  font-style: italic;
+}
+
+/* Fast høyde. lista ruller inni boksen i stedet for å gjøre siden lang */
+.liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 20rem;
+  overflow-y: auto;
+  border-radius: 6px;
+  background-color: #9c7eee;
+}
+
+.rett {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  color: #2b1452;
+}
+
+.rett + .rett {
+  border-top: 1px solid rgba(43, 20, 82, 0.3);
+}
+
+.info {
+  flex: 1;
+}
+
+.navn {
+  margin: 0;
+  font-weight: bold;
+}
+
+.allergener {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.pris {
+  margin: 0;
+  font-weight: bold;
+}
+
+.knapper {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.knapper button {
+  padding: 0.25rem 0.75rem;
+  border: none;
+  border-radius: 4px;
+  background-color: #2b1452;
+  color: #ece1fa;
+  cursor: pointer;
+}
