@@ -16,13 +16,13 @@ export class HotSnackService {
   async list(): Promise<HotSnack[]> {
     const rows = await this.db<HotSnackRow[]>`
       SELECT s.id, s.name, s.description, s.price,
-             COALESCE(json_agg(json_build_object('id', a.id, 'name', a.name) ORDER BY a.name)
+             COALESCE(json_agg(json_build_object('id', a.id, 'name', a.name) ORDER BY a.id)
                       FILTER (WHERE a.id IS NOT NULL), '[]') AS allergens
       FROM hot_snacks s
       LEFT JOIN hot_snack_allergens sa ON sa.hot_snack_id = s.id
       LEFT JOIN allergens a ON a.id = sa.allergen_id
       GROUP BY s.id
-      ORDER BY s.name
+      ORDER BY s.id
     `;
     return rows.map((r) => HotSnack.fromRow(r));
   }
@@ -30,7 +30,7 @@ export class HotSnackService {
   async findById(id: Id): Promise<HotSnack | null> {
     const rows = await this.db<HotSnackRow[]>`
       SELECT s.id, s.name, s.description, s.price,
-             COALESCE(json_agg(json_build_object('id', a.id, 'name', a.name) ORDER BY a.name)
+             COALESCE(json_agg(json_build_object('id', a.id, 'name', a.name) ORDER BY a.id)
                       FILTER (WHERE a.id IS NOT NULL), '[]') AS allergens
       FROM hot_snacks s
       LEFT JOIN hot_snack_allergens sa ON sa.hot_snack_id = s.id
