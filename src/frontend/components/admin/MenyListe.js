@@ -1,7 +1,7 @@
 import { ukedager, formaterPris } from "@/src/frontend/lib/format";
 import classes from "./MenyListe.module.css";
 
-function MenyListe({ retter, plan }) {
+function MenyListe({ tittel, retter, plan }) {
   // ukedag (1–5) med rettene som er satt opp den dagen
   const dager = [1, 2, 3, 4, 5].map((nummer) => ({
     nummer: nummer,
@@ -13,7 +13,7 @@ function MenyListe({ retter, plan }) {
 
   return (
     <section className={classes.liste}>
-      <h2>Menyen nå</h2>
+      <h2>{tittel}</h2>
       {dager.map((dag) => (
         <div key={dag.nummer} className={classes.dag}>
           <h3 className={classes.dagNavn}>{dag.navn}</h3>
