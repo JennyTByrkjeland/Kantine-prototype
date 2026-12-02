@@ -3,14 +3,18 @@ import Retter from "@/src/frontend/components/skjerm/Retter";
 import Seksjon from "@/src/frontend/components/skjerm/Seksjon";
 import Ukesmeny from "@/src/frontend/components/skjerm/Ukesmeny";
 import AutoRefresh from "@/src/frontend/components/skjerm/AutoRefresh";
-import { retter, retterPlan, hotSnacks, hotSnackPlan } from "@/src/frontend/lib/testdata";
+import { hentRetter, hentRetterPlan, hentHotSnacks, hentHotSnackPlan, } from "@/src/frontend/lib/hentMeny";
 import { ukedager } from "@/src/frontend/lib/format";
 import classes from "./page.module.css";
 
 // Siden lages på nytt ved hver visning, ellers står dagen fast i produksjon
 export const dynamic = "force-dynamic";
 
-function SkjermPage() {
+async function SkjermPage() {
+  const retter = await hentRetter();
+  const retterPlan = await hentRetterPlan();
+  const hotSnacks = await hentHotSnacks();
+  const hotSnackPlan = await hentHotSnackPlan();
   // Database: 1 = mandag ... 7 = søndag. getDay() gir 0 for søndag, derfor || 7
   const idag = new Date().getDay() || 7;
 
@@ -26,14 +30,10 @@ function SkjermPage() {
     dag: ukedager[nummer - 1],
     rett:
       retterPlan
-      .filter((rad) => rad.weekday === nummer)
-      .map((rad) => rad.name)
-      .join(", ") || "-",
+        .filter((rad) => rad.weekday === nummer)
+        .map((rad) => rad.name)
+        .join(", ") || "-",
   }));
-
-
-
-
 
   return (
     <main className={classes.skjerm}>
@@ -45,7 +45,10 @@ function SkjermPage() {
             <Retter retter={dagensMeny} />
           </Seksjon>
           <Seksjon tittel="Hot Snacks">
-            <Retter retter={dagensHotSnacks} tomTekst="Ingen Hot Snacks i dag" />
+            <Retter
+              retter={dagensHotSnacks}
+              tomTekst="Ingen Hot Snacks i dag"
+            />
           </Seksjon>
         </div>
         <div className={classes.kolonne}>
