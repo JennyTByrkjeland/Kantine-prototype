@@ -3,7 +3,7 @@ import Retter from "@/src/frontend/components/skjerm/Retter";
 import Seksjon from "@/src/frontend/components/skjerm/Seksjon";
 import Ukesmeny from "@/src/frontend/components/skjerm/Ukesmeny";
 import AutoRefresh from "@/src/frontend/components/skjerm/AutoRefresh";
-import { hentRetter, hentRetterPlan, hentHotSnacks, hentHotSnackPlan, } from "@/src/frontend/lib/hentMeny";
+import { hentRetter, hentRetterPlan, hentHotSnacks, hentHotSnackPlan, hentUkensPlan } from "@/src/frontend/lib/hentMeny";
 import { ukedager } from "@/src/frontend/lib/format";
 import classes from "./page.module.css";
 
@@ -15,6 +15,7 @@ async function SkjermPage() {
   const retterPlan = await hentRetterPlan();
   const hotSnacks = await hentHotSnacks();
   const hotSnackPlan = await hentHotSnackPlan();
+  const ukensPlan = await hentUkensPlan();
   // Database: 1 = mandag ... 7 = søndag. getDay() gir 0 for søndag, derfor || 7
   const idag = new Date().getDay() || 7;
 
@@ -28,11 +29,10 @@ async function SkjermPage() {
 
   const ukeoversikt = [1, 2, 3, 4, 5].map((nummer) => ({
     dag: ukedager[nummer - 1],
-    rett:
-      retterPlan
+    retter:
+      ukensPlan
         .filter((rad) => rad.weekday === nummer)
-        .map((rad) => rad.name)
-        .join(", ") || "-",
+        .map((rad) => retter.find((rett) => rett.id === rad.itemId)),
   }));
 
   return (

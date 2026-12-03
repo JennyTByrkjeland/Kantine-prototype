@@ -62,6 +62,55 @@ export const retter = [
     price: "69.50",
     allergens: [{ id: 7, name: "Selleri" }],
   },
+  {
+  id: 7,
+  name: "Vegetarlasagne",
+  description: null,
+  price: "85.00",
+  allergens: [{ id: 1, name: "Gluten" }, {id: 2, name: "Melk" }],
+  },
+  {
+  id: 8,
+  name: "Kyllingsalat",
+  description: null,
+  price: "79.00",
+  allergens: [{ id: 3, name: "Egg" }, {id: 8, name: "Sennep" }],
+  },
+  {
+    id: 9,
+    name: "Laks med poteter",
+    description: null,
+    price: "99.00",
+    allergens: [{ id: 4, name: "Fisk" }],
+  },
+  {
+    id: 10,
+    name: "Pastasalat",
+    description: null,
+    price: "75.00",
+    allergens: [{ id: 1, name: "Gluten" }, { id: 3, name: "Egg" }],
+  },
+  {
+    id: 11,
+    name: "Burrito",
+    description: null,
+    price: "95.00",
+    allergens: [{ id: 1, name: "Gluten" }, { id: 2, name: "Melk" }, { id: 6, name: "Sesam"}],
+  },
+  {
+    id: 12,
+    name: "Burger",
+    description: null,
+    price: "109.00",
+    allergens: [{ id: 1, name: "Gluten" }, { id: 2, name: "Melk" }, { id: 6, name: "Sesam" }],
+  },
+  {
+    id: 13,
+    name: "Hashbrown",
+    description: null,
+    price: "35.00",
+    allergens: [],
+  },
 ];
 
 // Hvilke dager rettene serveres (weekday: 1 = mandag ... 7 = søndag)
@@ -72,6 +121,23 @@ export const retterPlan = [
   { scheduledId: 4, itemId: 6, name: "Grønnsakssuppe", weekday: 3 },
   { scheduledId: 5, itemId: 4, name: "Taco", weekday: 4 },
   { scheduledId: 6, itemId: 5, name: "Pizza", weekday: 5 },
+  { scheduledId: 7, itemId: 6, name: "Grønnsakssuppe", weekday: 1 },
+  { scheduledId: 8, itemId: 5, name: "Pizza", weekday: 2 },
+  { scheduledId: 9, itemId: 2, name: "Fiskesuppe", weekday: 4 },
+  { scheduledId: 10, itemId: 1, name: "Lasagne", weekday: 5 },
+];
+  // Ukens meny: egne retter, flere per dag.)
+export const ukensPlan = [
+  { scheduledId: 1, itemId: 7, name: "Vegetarlasagne", weekday: 1 },
+  { scheduledId: 2, itemId: 8, name: "Kyllingsalat", weekday: 1},
+  { scheduledId: 3, itemId: 9, name: "Laks med poteter", weekday: 2 },
+  { scheduledId: 4, itemId: 10, name: "Pastasalat", weekday: 2},
+  { scheduledId: 5, itemId: 10, name: "Pastasalat", weekday: 3},
+  { scheduledId: 6, itemId: 12, name: "Burger", weekday: 3},
+  { scheduledId: 7, itemId: 11, name: "Burrito", weekday: 4},
+  { scheduledId: 8, itemId: 8, name: "Kyllingsalat", weekday: 4},
+  { scheduledId: 9, itemId: 12, name: "Burger", weekday: 5},
+  { scheduledId: 10, itemId: 13, name: "Hashbrown", weekday: 5},
 ];
 
 
@@ -113,5 +179,4 @@ export const hotSnackPlan = [
   { scheduledId: 9, itemId: 3, name: "Pølse i brød", weekday: 2 },
   { scheduledId: 10, itemId: 3, name: "Pølse i brød", weekday: 4 },
 ];
-
 

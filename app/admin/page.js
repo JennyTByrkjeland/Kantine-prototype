@@ -12,7 +12,7 @@ async function AdminPage() {
     <main>
       <h1>Rediger meny</h1>
       <NyRett />
-      <MenyListe tittel="Menyen nå" retter={retter} plan={retterPlan} />
+      <MenyListe tittel="Dagens meny" retter={retter} plan={retterPlan} />
       <MenyListe tittel="Hot Snacks" retter={hotSnacks} plan={hotSnackPlan} />
       <AlleRetter tittel="Alle retter" retter={retter} />
     </main>
