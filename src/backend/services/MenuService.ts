@@ -1,6 +1,7 @@
 import "server-only";
 import type postgres from "postgres";
 import type { ScheduledDish, ScheduledSnack } from "@/src/backend/lib/menu-types";
+//test
 
 export class MenuService {
   constructor(private readonly db: postgres.Sql) {}
