@@ -11,6 +11,7 @@ import { AllergenController } from "@/src/backend/controllers/AllergenController
 import { DishController } from "@/src/backend/controllers/DishController";
 import { HotSnackController } from "@/src/backend/controllers/HotSnackController";
 import { ScheduleController } from "@/src/backend/controllers/ScheduleController";
+import { MenuController } from "@/src/backend/controllers/MenuController";
 
 const guard = new AdminGuard();
 
@@ -19,3 +20,5 @@ export const allergenController = new AllergenController(new AllergenService(sql
 export const dishController = new DishController(new DishService(sql), guard);
 export const hotSnackController = new HotSnackController(new HotSnackService(sql), guard);
 export const scheduleController = new ScheduleController(new ScheduleService(sql), guard);
+//guest view, no guard
+export const menuController = new MenuController(menuService);
