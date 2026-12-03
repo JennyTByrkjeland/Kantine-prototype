@@ -16,13 +16,13 @@ export class DishService {
   async list(): Promise<Dish[]> {
     const rows = await this.db<DishRow[]>`
       SELECT d.id, d.name, d.description, d.price,
-             COALESCE(json_agg(json_build_object('id', a.id, 'name', a.name) ORDER BY a.name)
+             COALESCE(json_agg(json_build_object('id', a.id, 'name', a.name) ORDER BY a.id)
                       FILTER (WHERE a.id IS NOT NULL), '[]') AS allergens
       FROM dishes d
       LEFT JOIN dish_allergens da ON da.dish_id = d.id
       LEFT JOIN allergens a ON a.id = da.allergen_id
       GROUP BY d.id
-      ORDER BY d.name
+      ORDER BY d.id
     `;
     return rows.map((r) => Dish.fromRow(r));
   }
@@ -30,7 +30,7 @@ export class DishService {
   async findById(id: Id): Promise<Dish | null> {
     const rows = await this.db<DishRow[]>`
       SELECT d.id, d.name, d.description, d.price,
-             COALESCE(json_agg(json_build_object('id', a.id, 'name', a.name) ORDER BY a.name)
+             COALESCE(json_agg(json_build_object('id', a.id, 'name', a.name) ORDER BY a.id)
                       FILTER (WHERE a.id IS NOT NULL), '[]') AS allergens
       FROM dishes d
       LEFT JOIN dish_allergens da ON da.dish_id = d.id

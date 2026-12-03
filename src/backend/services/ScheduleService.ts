@@ -24,13 +24,13 @@ export class ScheduleService {
       SELECT sd.id AS "scheduledId", d.id AS "itemId", d.name, sd.weekday
       FROM scheduled_dishes sd
       JOIN dishes d ON d.id = sd.dish_id
-      ORDER BY sd.weekday, d.name
+      ORDER BY sd.weekday, d.id
     `;
     const snacks = await this.db<ScheduleEntryRow[]>`
       SELECT ss.id AS "scheduledId", s.id AS "itemId", s.name, ss.weekday
       FROM scheduled_hot_snacks ss
       JOIN hot_snacks s ON s.id = ss.hot_snack_id
-      ORDER BY ss.weekday, s.name
+      ORDER BY ss.weekday, s.id
     `;
     return {
       dishes: dishes.map((r) => ScheduleEntry.fromRow(r)),

@@ -21,7 +21,7 @@ export class AllergenService {
 
   async list(): Promise<Allergen[]> {
     const rows = await this.db<AllergenRow[]>`
-      SELECT id, name, description FROM allergens ORDER BY name
+      SELECT id, name, description FROM allergens ORDER BY id
     `;
     return rows.map((r) => Allergen.fromRow(r));
   }
