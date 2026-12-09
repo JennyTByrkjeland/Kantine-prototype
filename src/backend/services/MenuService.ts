@@ -1,10 +1,9 @@
 import "server-only";
 import type postgres from "postgres";
 import type { ScheduledDish, ScheduledSnack } from "@/src/backend/lib/menu-types";
-//test
 
 export class MenuService {
-  //test2
+
   constructor(private readonly db: postgres.Sql) {}
 
   async dishesForWeekday(weekday: number) {
