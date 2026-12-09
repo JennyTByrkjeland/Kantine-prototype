@@ -1,4 +1,5 @@
 import classes from "./Rett.module.css";
+import { lagAllergenTekst } from "@/src/frontend/lib/format";
 
 function Rett({ navn, pris, allergener }) {
 
@@ -8,7 +9,7 @@ function Rett({ navn, pris, allergener }) {
         <p className={classes.navn}>{navn}</p> 
         {allergener && allergener.length > 0 && (
           <p className={classes.allergener}>
-            Inneholder: {allergener.join(", ")}
+            Inneholder: {lagAllergenTekst(allergener)}
           </p>
         )}
       </div>

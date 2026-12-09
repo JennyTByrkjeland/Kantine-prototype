@@ -16,7 +16,7 @@ function Retter({ retter, tomTekst = "Ingen meny i dag" }) {
           key={rett.id}
           navn={rett.name}
           pris={formaterPris(rett.price)}
-          allergener={rett.allergens.map((allergen) => allergen.name)}
+          allergener={rett.allergens}
         />
       ))}
     </ul>

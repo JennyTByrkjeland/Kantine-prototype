@@ -1,5 +1,5 @@
 import classes from "./Ukesmeny.module.css";
-import { formaterPris } from "@/src/frontend/lib/format";
+import { formaterPris, lagAllergenTekst } from "@/src/frontend/lib/format";
 
 function Ukesmeny({ dager }) {
   return (
@@ -18,7 +18,7 @@ function Ukesmeny({ dager }) {
                 {rett.allergens.length > 0 && (
                   <p className={classes.allergener}>
                     Inneholder:{" "}
-                    {rett.allergens.map((allergen) => allergen.name).join(", ")}
+                    {lagAllergenTekst(rett.allergens)}
                   </p>
                 )}
               </div>

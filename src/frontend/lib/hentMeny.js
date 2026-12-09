@@ -1,5 +1,4 @@
 // alt som henter menydata er samlet her.
-// testdata. Når databasen kobles til, endres bare denne filen.
 
 import { retter, retterPlan, ukensPlan, hotSnacks, hotSnackPlan } from "./testdata";
 
@@ -21,4 +20,15 @@ export async function hentHotSnackPlan() {
 
 export async function hentUkensPlan() {
     return ukensPlan;
+}
+
+// Skjermen: henter alt den trenger fra backend 
+export async function hentSkjermData() {
+    const svar = await fetch (`${process.env.API_URL}/api`, { cache: "no-store" });
+
+    if (!svar.ok) {
+        throw new Error("Kunne ikke hentet menyen fra backend");
+    }
+
+    return svar.json();
 }

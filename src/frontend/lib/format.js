@@ -8,3 +8,15 @@ export function formaterPris(Pris) {
         minimumFractionDigits: Number.isInteger(tall) ? 0 : 2,
     });
 }
+
+export function lagAllergenTekst(allergener) {
+    let tekst = "";
+    for (let i = 0; i < allergener.length; i++) {
+        if (i > 0) {
+            tekst += ", ";
+        }
+        tekst += allergener[i];
+    }
+    return tekst;
+}
+
