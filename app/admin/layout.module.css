@@ -1,0 +1,19 @@
+.nav {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #3b2f55;
+}
+
+.lenke {
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    background: #9c7eee;
+    color: #1a1030;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.lenke:hover {
+    background: #b39cf3;
+}
