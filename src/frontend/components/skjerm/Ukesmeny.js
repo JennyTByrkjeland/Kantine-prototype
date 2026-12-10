@@ -2,6 +2,10 @@ import classes from "./Ukesmeny.module.css";
 import { formaterPris, lagAllergenTekst } from "@/src/frontend/lib/format";
 
 function Ukesmeny({ dager }) {
+  // Fredag og helg: ingen flere dager igjen denne uka
+  if (dager.length === 0) {
+    return <p className={classes.tom}>Ny meny kommer mandag</p>;
+  }
   return (
     <ul className={classes.uke}>
       {dager.map((rad) => (
@@ -17,8 +21,7 @@ function Ukesmeny({ dager }) {
                 </p>
                 {rett.allergens.length > 0 && (
                   <p className={classes.allergener}>
-                    Inneholder:{" "}
-                    {lagAllergenTekst(rett.allergens)}
+                    Inneholder: {lagAllergenTekst(rett.allergens)}
                   </p>
                 )}
               </div>
@@ -31,5 +34,3 @@ function Ukesmeny({ dager }) {
 }
 
 export default Ukesmeny;
-
-

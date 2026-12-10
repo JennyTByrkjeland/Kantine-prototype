@@ -13,11 +13,15 @@ export const dynamic = "force-dynamic";
 async function SkjermPage() {
   // Alt skjerm trenger kommer fra backend (/api). Backend har allerede funnet dagens retter.
   const data = await hentSkjermData();
-  
-  const ukeoversikt = [1, 2, 3, 4, 5].map((nummer) => ({
-    dag: ukedager[nummer - 1],
-    retter: data.weeklyDishes.filter((rett) => rett.weekday === nummer),
-  }));
+
+  // ukens meny: bare dagene etter i dag (data.weekday = dagens ukedag fra backend, 1 = mandag)
+  const ukeoversikt = [];
+  for (let nummer = data.weekday + 1; nummer <= 5; nummer++) {
+    ukeoversikt.push({
+      dag: ukedager[nummer - 1],
+      retter: data.weeklyDishes.filter((rett) => rett.weekday === nummer),
+    });
+  }
 
   return (
     <main className={classes.skjerm}>
