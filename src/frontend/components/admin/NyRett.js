@@ -1,12 +1,17 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Rett from "@/src/frontend/components/skjerm/Rett";
 import classes from "./NyRett.module.css";
 
-function NyRett() {
+function NyRett({ allergener }) {
   const [navn, setNavn] = useState("");
   const [pris, setPris] = useState("");
+  const [beskrivelse, setBeskrivelse] = useState("");
+  const [valgteAllergener, setValgteAllergener] = useState([]);
+  const [feil, setFeil] = useState("");
+  const router = useRouter();
 
   function endreNavnHandler(event) {
     setNavn(event.target.value);
@@ -16,36 +21,55 @@ function NyRett() {
     setPris(event.target.value);
   }
 
+  function endreBeskrivelseHandler(event) {
+    setBeskrivelse(event.target.value);
+  }
+
+  // Kryss av: legg id-en til lista. kryss bort: fjern id-en fra lista.
+  function endreAllergenHandler(id) {
+    if (valgteAllergener.includes(id)) {
+      setValgteAllergener(valgteAllergener.filter((valgt) => valgt !== id));
+    } else {
+      setValgteAllergener([...valgteAllergener, id]);
+    }
+  }
+
   function avbrytHandler() {
     setNavn("");
     setPris("");
+    setBeskrivelse("");
+    setValgteAllergener([]);
   }
 
-  function lagreHandler(event) {
-    event.preventDefault();
-    console.log("Lagre:", navn, pris);
+async function lagreHandler(event) {
+  event.preventDefault();
+  setFeil("");
+
+  //Sender den nye retten til backend. Prisen må være et tall, ikke tekst.
+  const svar = await fetch("/api/admin/dishes", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: navn,
+      description: beskrivelse,
+      price: Number(pris),
+      allergenIds: valgteAllergener,
+    }),
+  });
+
+  if (!svar.ok) {
+    setFeil("Kunne ikke lagre retten. Prøv igjen.");
+    return;
   }
+
+  // Tømmer skjemaet og henter siden på nytt
+  avbrytHandler();
+  router.refresh();
+}
 
   return (
     <>
       <form className={classes.form} onSubmit={lagreHandler}>
-        <p>
-          <label htmlFor="kategori">Kategori</label>
-          <select id="kategori" required>
-            <option value="dagens">Dagens meny</option>
-            <option value="hotsnack">Hot Snacks</option>
-          </select>
-        </p>
-        <p>
-          <label htmlFor="dag">Dag</label>
-          <select id="dag" required>
-            <option value="mandag">Mandag</option>
-            <option value="tirsdag">Tirsdag</option>
-            <option value="onsdag">Onsdag</option>
-            <option value="torsdag">Torsdag</option>
-            <option value="fredag">Fredag</option>
-          </select>
-        </p>
         <p>
           <label htmlFor="navn">Navn på retten</label>
           <input
@@ -62,11 +86,34 @@ function NyRett() {
             type="number"
             id="pris"
             required
-            min={0}
+            min={0.01}
+            step={0.01}
             value={pris}
             onChange={endrePrisHandler}
           />
         </p>
+        <p>
+          <label htmlFor="beskrivelse">Beskrivelse (valgfritt)</label>
+          <textarea
+            id="beskrivelse"
+            value={beskrivelse}
+            onChange={endreBeskrivelseHandler}
+          />
+        </p>
+        <fieldset className={classes.allergener}>
+          <legend>Allergener</legend>
+          {allergener.map((allergen) => (
+            <label key={allergen.id} className={classes.allergen}>
+              <input
+                type="checkbox"
+                checked={valgteAllergener.includes(allergen.id)}
+                onChange={() => endreAllergenHandler(allergen.id)}
+              />
+              {allergen.name}
+            </label>
+          ))}
+        </fieldset>
+        {feil && <p className={classes.feil}>{feil}</p>}
         <p className={classes.actions}>
           <button type="button" onClick={avbrytHandler}>
             Avbryt
