@@ -32,3 +32,12 @@ export async function hentSkjermData() {
 
     return svar.json();
 }
+
+// Admin: alle allergener fra backend
+export async function hentAllergener() {
+    const svar = await fetch(`${process.env.API_URL}/api/admin/allergens`, { cache: "no-store" });
+    if (!svar.ok) {
+        throw new Error("Kunne ikke hente allergener fra backend");
+    }
+    return svar.json();
+}
