@@ -3,7 +3,7 @@
 A website for a cafeteria. Guests can see today's dish, hot snacks and the weekly menu,
 each with price and allergens. Admins manage dishes, hot snacks and allergens, as well as scheduling of the weekly menu.
 
-**Status: v1 backend.** The API and authentication work. Admin interface for v1 is built as well as the screen page for the infp-screen/ guest page. What remains: Login/ logout page for admin as well as testing authorization on the operations database.
+**Status: v1 backend.** The API and authentication work. Admin interface for v1 is built as well as the screen page for the info-screen/ guest page. What remains: Login/ logout page for admin as well as testing authorization on the operations database.
 
 ## Tech stack
 - Next.js 16 (App Router) with React and TypeScript
@@ -221,3 +221,4 @@ fail with "permission denied". `INSERT` into `allergens` should work.
 - The login/ logout page
 - Login rate limiting
 - Testing authorisation on the OPS database
+- Removing the db folder end attached sql files when application works with external database.
