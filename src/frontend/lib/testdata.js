@@ -234,3 +234,21 @@ export function lagSkjermTestdata() {
     weeklyDishes: ukensRetter,
   };
 }
+
+// Allergener, samme form som /api/admin/allergens (id 1–8 er de som brukes i rettene over)
+export const allergener = [
+  { id: 1, name: "Gluten", description: "Hvete, rug, bygg og havre" },
+  { id: 2, name: "Melk", description: "Melk og melkeprodukter, også laktose" },
+  { id: 3, name: "Egg", description: "Egg og eggprodukter" },
+  { id: 4, name: "Fisk", description: "Fisk og fiskeprodukter" },
+  { id: 5, name: "Soya", description: "Soyabønner og soyaprodukter" },
+  { id: 6, name: "Sesam", description: "Sesamfrø" },
+  { id: 7, name: "Selleri", description: "Selleri og sellerirot" },
+  { id: 8, name: "Sennep", description: "Sennep og sennepsfrø" },
+  { id: 9, name: "Peanøtter", description: "Peanøtter og peanøttprodukter" },
+  { id: 10, name: "Nøtter", description: "Mandel, hasselnøtt, valnøtt, cashew m.fl." },
+  { id: 11, name: "Skalldyr", description: "Reker, krabbe og hummer" },
+  { id: 12, name: "Bløtdyr", description: "Blåskjell, østers og blekksprut" },
+  { id: 13, name: "Lupin", description: "Lupinfrø og lupinmel" },
+  { id: 14, name: "Sulfitt", description: "Svoveldioksid og sulfitter over 10 mg/kg" },
+];

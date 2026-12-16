@@ -7,6 +7,7 @@ import {
   hotSnacks,
   hotSnackPlan,
   lagSkjermTestdata,
+  allergener,
 } from "./testdata";
 
 // True uten backend, false med backend (settes i .env)
@@ -49,6 +50,10 @@ export async function hentSkjermData() {
 
 // Admin: alle allergener fra backend
 export async function hentAllergener() {
+    // Uten database: bruk testallergener
+    if (brukTestdata) {
+        return allergener;
+    }
   const svar = await fetch(`${process.env.API_URL}/api/admin/allergens`, {
     cache: "no-store",
   });
