@@ -63,3 +63,21 @@ CREATE TABLE scheduled_hot_snacks (
   weekday      SMALLINT NOT NULL CHECK (weekday BETWEEN 1 AND 7),
   UNIQUE (hot_snack_id, weekday)
 );
+
+-- Application roles (not PostgreSQL login roles)
+CREATE TABLE roles (
+  id   SERIAL PRIMARY KEY,
+  name TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE users (
+  id            SERIAL PRIMARY KEY,
+  email         TEXT NOT NULL,
+  password_hash TEXT NOT NULL,
+  role_id       INTEGER NOT NULL REFERENCES roles(id),
+  is_active     BOOLEAN NOT NULL DEFAULT true,
+  created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- Case-insensitive: 'Anna@x.no' and 'anna@x.no' are the same account
+CREATE UNIQUE INDEX users_unique_email_lower ON users (lower(email));

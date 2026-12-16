@@ -1,11 +1,21 @@
--- SQL commands to create admin user for the application
--- LOCAL DEVELOPMENT ONLY
--- Run after schema.sql (and after any auth tables), as the postgres user.
+-- LOCAL DEVELOPMENT ONLY. Run as the postgres user, after schema.sql and seed.sql.
+-- Skip the CREATE ROLE line if the role already exists.
 
-CREATE ROLE username LOGIN PASSWORD 'password';
+CREATE ROLE username LOGIN PASSWORD 'user_password';
 
-GRANT CONNECT ON DATABASE yourdatabase TO username;
+GRANT CONNECT ON DATABASE cafeteria TO username;
 GRANT USAGE ON SCHEMA public TO username;
 
-GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO username;
-GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO username;
+-- Read and write on the menu tables
+GRANT SELECT, INSERT, UPDATE, DELETE ON
+  allergens, dishes, dish_allergens, scheduled_dishes,
+  hot_snacks, hot_snack_allergens, scheduled_hot_snacks
+TO username;
+
+-- Read only on accounts (needed for login)
+GRANT SELECT ON users, roles TO username;
+
+GRANT USAGE, SELECT ON SEQUENCE
+  allergens_id_seq, dishes_id_seq, scheduled_dishes_id_seq,
+  hot_snacks_id_seq, scheduled_hot_snacks_id_seq
+TO username;

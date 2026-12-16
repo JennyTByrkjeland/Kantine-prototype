@@ -114,6 +114,27 @@ export const ScheduleSnackInput = z.object(
   },
   BODY_MESSAGE
 );
+
+// ---------- Authentication ----------
+
+export const LoginInput = z.object(
+  {
+    email: z
+      .string(missingOrWrong("Email", "text"))
+      .trim()
+      .min(1, "Email is required.")
+      .max(254, "Email is too long."),
+    // Not trimmed: spaces can be part of a password
+    password: z
+      .string(missingOrWrong("Password", "text"))
+      .min(1, "Password is required.")
+      .max(128, "Password is too long."),
+  },
+  BODY_MESSAGE
+);
+
+export type LoginInput = z.infer<typeof LoginInput>;
+
 export type ScheduleSnackInput = z.infer<typeof ScheduleSnackInput>;
 
 export const MoveScheduledDishInput = z.object({ weekday: WeekdayField }, BODY_MESSAGE);
