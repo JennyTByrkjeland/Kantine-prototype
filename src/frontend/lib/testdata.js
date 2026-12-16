@@ -63,18 +63,24 @@ export const retter = [
     allergens: [{ id: 7, name: "Selleri" }],
   },
   {
-  id: 7,
-  name: "Vegetarlasagne",
-  description: null,
-  price: "85.00",
-  allergens: [{ id: 1, name: "Gluten" }, {id: 2, name: "Melk" }],
+    id: 7,
+    name: "Vegetarlasagne",
+    description: null,
+    price: "85.00",
+    allergens: [
+      { id: 1, name: "Gluten" },
+      { id: 2, name: "Melk" },
+    ],
   },
   {
-  id: 8,
-  name: "Kyllingsalat",
-  description: null,
-  price: "79.00",
-  allergens: [{ id: 3, name: "Egg" }, {id: 8, name: "Sennep" }],
+    id: 8,
+    name: "Kyllingsalat",
+    description: null,
+    price: "79.00",
+    allergens: [
+      { id: 3, name: "Egg" },
+      { id: 8, name: "Sennep" },
+    ],
   },
   {
     id: 9,
@@ -88,21 +94,32 @@ export const retter = [
     name: "Pastasalat",
     description: null,
     price: "75.00",
-    allergens: [{ id: 1, name: "Gluten" }, { id: 3, name: "Egg" }],
+    allergens: [
+      { id: 1, name: "Gluten" },
+      { id: 3, name: "Egg" },
+    ],
   },
   {
     id: 11,
     name: "Burrito",
     description: null,
     price: "95.00",
-    allergens: [{ id: 1, name: "Gluten" }, { id: 2, name: "Melk" }, { id: 6, name: "Sesam"}],
+    allergens: [
+      { id: 1, name: "Gluten" },
+      { id: 2, name: "Melk" },
+      { id: 6, name: "Sesam" },
+    ],
   },
   {
     id: 12,
     name: "Burger",
     description: null,
     price: "109.00",
-    allergens: [{ id: 1, name: "Gluten" }, { id: 2, name: "Melk" }, { id: 6, name: "Sesam" }],
+    allergens: [
+      { id: 1, name: "Gluten" },
+      { id: 2, name: "Melk" },
+      { id: 6, name: "Sesam" },
+    ],
   },
   {
     id: 13,
@@ -126,20 +143,19 @@ export const retterPlan = [
   { scheduledId: 9, itemId: 2, name: "Fiskesuppe", weekday: 4 },
   { scheduledId: 10, itemId: 1, name: "Lasagne", weekday: 5 },
 ];
-  // Ukens meny: egne retter, flere per dag.)
+// Ukens meny: egne retter, flere per dag.)
 export const ukensPlan = [
   { scheduledId: 1, itemId: 7, name: "Vegetarlasagne", weekday: 1 },
-  { scheduledId: 2, itemId: 8, name: "Kyllingsalat", weekday: 1},
+  { scheduledId: 2, itemId: 8, name: "Kyllingsalat", weekday: 1 },
   { scheduledId: 3, itemId: 9, name: "Laks med poteter", weekday: 2 },
-  { scheduledId: 4, itemId: 10, name: "Pastasalat", weekday: 2},
-  { scheduledId: 5, itemId: 10, name: "Pastasalat", weekday: 3},
-  { scheduledId: 6, itemId: 12, name: "Burger", weekday: 3},
-  { scheduledId: 7, itemId: 11, name: "Burrito", weekday: 4},
-  { scheduledId: 8, itemId: 8, name: "Kyllingsalat", weekday: 4},
-  { scheduledId: 9, itemId: 12, name: "Burger", weekday: 5},
-  { scheduledId: 10, itemId: 13, name: "Hashbrown", weekday: 5},
+  { scheduledId: 4, itemId: 10, name: "Pastasalat", weekday: 2 },
+  { scheduledId: 5, itemId: 10, name: "Pastasalat", weekday: 3 },
+  { scheduledId: 6, itemId: 12, name: "Burger", weekday: 3 },
+  { scheduledId: 7, itemId: 11, name: "Burrito", weekday: 4 },
+  { scheduledId: 8, itemId: 8, name: "Kyllingsalat", weekday: 4 },
+  { scheduledId: 9, itemId: 12, name: "Burger", weekday: 5 },
+  { scheduledId: 10, itemId: 13, name: "Hashbrown", weekday: 5 },
 ];
-
 
 // Hot snacks, samme form som API (HotSnack.ts)
 export const hotSnacks = [
@@ -148,21 +164,30 @@ export const hotSnacks = [
     name: "Toast skinke og ost",
     description: null,
     price: "45.00",
-    allergens: [{ id: 1, name: "Gluten" }, { id: 2, name: "Melk" }],
+    allergens: [
+      { id: 1, name: "Gluten" },
+      { id: 2, name: "Melk" },
+    ],
   },
   {
     id: 2,
     name: "Pizzabit",
     description: null,
     price: "35.00",
-    allergens: [{ id: 1, name: "Gluten" }, { id: 2, name: "Melk" }],
+    allergens: [
+      { id: 1, name: "Gluten" },
+      { id: 2, name: "Melk" },
+    ],
   },
   {
     id: 3,
     name: "Pølse i brød",
     description: null,
     price: "30.00",
-    allergens: [{ id: 1, name: "Gluten" }, { id: 2, name: "Melk" }],
+    allergens: [
+      { id: 1, name: "Gluten" },
+      { id: 2, name: "Melk" },
+    ],
   },
 ];
 
@@ -180,3 +205,32 @@ export const hotSnackPlan = [
   { scheduledId: 10, itemId: 3, name: "Pølse i brød", weekday: 4 },
 ];
 
+// hjemme uten database: lager testdata i samme form som /api
+export function lagSkjermTestdata() {
+  // 1 = mandag... 7 = søndag. getDay() gir 0 for søndag, derfor || 7
+  const idag = new Date().getDay() || 7;
+
+  // Gjør en rad fra planen om til en rett slik /api sender den (allergener som tekst)
+  function lagRett(rad, liste) {
+    const rett = liste.find((element) => element.id === rad.itemId);
+    return {
+      scheduledId: rad.scheduledId,
+      weekday: rad.weekday,
+      id: rett.id,
+      name: rett.name,
+      description: rett.description,
+      price: rett.price,
+      allergens: rett.allergens.map((allergen) => allergen.name),
+    };
+  }
+
+  const ukensRetter = retterPlan.map((rad) => lagRett(rad, retter));
+  const ukensSnacks = hotSnackPlan.map((rad) => lagRett(rad, hotSnacks));
+
+  return {
+    weekday: idag,
+    todaysDishes: ukensRetter.filter((rett) => rett.weekday === idag),
+    todaysSnacks: ukensSnacks.filter((rett) => rett.weekday === idag),
+    weeklyDishes: ukensRetter,
+  };
+}
