@@ -10,3 +10,5 @@ const EnvSchema = z.object({
 });
 
 export const config = Object.freeze(EnvSchema.parse(process.env));
+
+//test
