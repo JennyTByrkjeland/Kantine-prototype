@@ -218,7 +218,65 @@ fail with "permission denied". `INSERT` into `allergens` should work.
 - Run `npm audit --omit=dev` before release. The known warnings in the ESLint tooling are dev-only.
 
 ## Known gaps / next steps
+<<<<<<< HEAD
+- Real authentication and the login and logout pages
+- Get frontend to show correct data from local database
+- Admin lists (Dagens meny, Hot Snacks, Alle retter) still show test data – connect them to `/api/admin/dishes`, `/api/admin/hot-snacks` and `/api/admin/schedule`
+- "+ Legg til / Fjern" per day, to put a dish on a specific weekday
+- **Endre** (edit) and **Slett** (delete) for dishes – the buttons exist but do nothing yet
+- Form for adding new Hot Snacks (Ny rett only saves dishes)
+- Editing allergens (adding works, editing does not)
+- Error page for `/skjerm` when the backend can't be reached (it shows a Next.js error today)
+
+## Frontend
+
+Next.js 16 (App Router) with CSS Modules. Frontend-code is in `src/frontend/` (components in `components/skjerm` and `components/admin`, helper functions in `lib/`).
+
+### Pages
+
+| Page | For | What |
+|---|---|---|
+| `/skjerm` | The TV screen in the canteen | Today's menu, Hot Snacks and the week's menu |
+| `/admin` | Canteen staff | Add new dishes, see all dishes and the weekly plan |
+| `/admin/allergener` | Canteen staff | See and add allergens |
+
+### /skjerm - the info screen
+
+- Clock and date at the top.
+- **Dagens meny:** today's dishes with price and allergens.
+- **Hot Snacks:** today's hot snacks, or «Ingen Hot Snacks i dag».
+- **Ukens meny:** the days after today up to Friday. On Fridays and weekends it shows «Ny meny kommer mandag».
+- Fetches everything in one request from the backend (`GET /api`) through `hentSkjermData()` in `src/frontend/lib/hentMeny.js`.
+- Refreshes itself every 60 seconds, so changes made in admin appear without anyone touching the screen.
+
+### /admin – editing the menu
+
+- Navigation at the top: **Meny** and **Allergener**.
+- **Ny rett:** name, price, description (optional) and checkboxes for allergens. **Lagre** sends the dish to the backend (`POST /api/admin/dishes`).
+- **Forhåndsvisning (preview):** shows how the dish will look on the screen while the form is being filled in.
+- **Alle retter:** all dishes in alphabetical order, in a scrollable list.
+- **Dagens meny** and **Hot Snacks:** what is on the menu Monday to Friday.
+
+### /admin/allergener
+
+- List of all allergens with descriptions (`GET /api/admin/allergens`).
+- Form for adding a new allergen (`POST /api/admin/allergens`).
+- Allergens cannot be deleted from admin. This is a deliberate choice, because dishes are linked to them.
+
+### Environment variables used by the frontend
+
+- `API_URL=http://localhost:3000` – where the frontend fetches data from. Required.
+- `BRUK_TESTDATA=false` – set to `true` to use test data instead of the database.
+
+Changes to `.env` require restarting the server.
+
+### Working without a database
+
+With `BRUK_TESTDATA=true` in `.env`, `/skjerm` and the allergen lists get their data from `src/frontend/lib/testdata.js` instead of the database. **Lagre** does not work in this mode.
+
+=======
 - The login/ logout page
 - Login rate limiting
 - Testing authorisation on the OPS database
 - Removing the db folder end attached sql files when application works with external database.
+>>>>>>> 6088bf9d122c1bc56388f2269da1bc4a8a90b8ae

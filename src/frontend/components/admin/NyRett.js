@@ -41,34 +41,34 @@ function NyRett({ allergener }) {
     setValgteAllergener([]);
   }
 
-async function lagreHandler(event) {
-  event.preventDefault();
-  setFeil("");
+  async function lagreHandler(event) {
+    event.preventDefault();
+    setFeil("");
 
-  //Sender den nye retten til backend. Prisen må være et tall, ikke tekst.
-  const svar = await fetch("/api/admin/dishes", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      name: navn,
-      description: beskrivelse,
-      price: Number(pris),
-      allergenIds: valgteAllergener,
-    }),
-  });
+    //Sender den nye retten til backend. Prisen må være et tall, ikke tekst.
+    const svar = await fetch("/api/admin/dishes", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: navn,
+        description: beskrivelse,
+        price: Number(pris),
+        allergenIds: valgteAllergener,
+      }),
+    });
 
-  if (!svar.ok) {
-    setFeil("Kunne ikke lagre retten. Prøv igjen.");
-    return;
+    if (!svar.ok) {
+      setFeil("Kunne ikke lagre retten. Prøv igjen.");
+      return;
+    }
+
+    // Tømmer skjemaet og henter siden på nytt
+    avbrytHandler();
+    router.refresh();
   }
 
-  // Tømmer skjemaet og henter siden på nytt
-  avbrytHandler();
-  router.refresh();
-}
-
   return (
-    <>
+    <div className={classes.nyRett}>
       <form className={classes.form} onSubmit={lagreHandler}>
         <p>
           <label htmlFor="navn">Navn på retten</label>
@@ -123,10 +123,16 @@ async function lagreHandler(event) {
       </form>
 
       <h2>Forhåndsvisning</h2>
-      <ul>
-        <Rett navn={navn} pris={pris} />
+      <ul className={classes.forhandsvisning}>
+        <Rett
+          navn={navn}
+          pris={pris}
+          allergener={allergener
+            .filter((allergen) => valgteAllergener.includes(allergen.id))
+            .map((allergen) => allergen.name)}
+        />
       </ul>
-    </>
+    </div>
   );
 }
 
