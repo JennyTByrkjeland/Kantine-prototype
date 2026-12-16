@@ -1,0 +1,14 @@
+/* Øverst: Ny rett-skjemaet til venstre, Alle retter til høyre */
+.toppRad {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+/* Boksene i raden skal ikke sentrere seg selv, det gjør raden */
+.toppRad > * {
+  margin: 0;
+}
