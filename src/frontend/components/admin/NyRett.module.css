@@ -55,4 +55,28 @@
   color: #d1bee6;
 }
 
+/* Allergenene i tre kolonner */
+.allergener {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem 1rem;
+  margin: 0.5rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid #c4a9e4;
+  border-radius: 0.5rem;
+}
 
+/* Boks og navn på samme linje */
+.allergener .allergen {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: normal;
+}
+
+/* Overstyrer regelen som gjør alle input-felt fullbredde */
+.allergener .allergen input {
+  width: auto;
+  margin: 0;
+
+}

@@ -1,43 +1,64 @@
 // alt som henter menydata er samlet her.
 
-import { retter, retterPlan, ukensPlan, hotSnacks, hotSnackPlan } from "./testdata";
+import {
+  retter,
+  retterPlan,
+  ukensPlan,
+  hotSnacks,
+  hotSnackPlan,
+  lagSkjermTestdata,
+  allergener,
+} from "./testdata";
+
+// True uten backend, false med backend (settes i .env)
+const brukTestdata = process.env.BRUK_TESTDATA === "true";
 
 export async function hentRetter() {
-    return retter;
+  return retter;
 }
 
 export async function hentRetterPlan() {
-    return retterPlan;
+  return retterPlan;
 }
 
 export async function hentHotSnacks() {
-    return hotSnacks;
+  return hotSnacks;
 }
 
 export async function hentHotSnackPlan() {
-    return hotSnackPlan;
+  return hotSnackPlan;
 }
 
 export async function hentUkensPlan() {
-    return ukensPlan;
+  return ukensPlan;
 }
 
-// Skjermen: henter alt den trenger fra backend 
+// Skjermen: henter alt den trenger fra backend
 export async function hentSkjermData() {
-    const svar = await fetch (`${process.env.API_URL}/api`, { cache: "no-store" });
+  //Uten database: bruk testdata i stedet for å hente fra backend
+  if (brukTestdata) {
+    return lagSkjermTestdata();
+  }
+  const svar = await fetch(`${process.env.API_URL}/api`, { cache: "no-store" });
 
-    if (!svar.ok) {
-        throw new Error("Kunne ikke hentet menyen fra backend");
-    }
+  if (!svar.ok) {
+    throw new Error("Kunne ikke hente menyen fra backend");
+  }
 
-    return svar.json();
+  return svar.json();
 }
 
 // Admin: alle allergener fra backend
 export async function hentAllergener() {
-    const svar = await fetch(`${process.env.API_URL}/api/admin/allergens`, { cache: "no-store" });
-    if (!svar.ok) {
-        throw new Error("Kunne ikke hente allergener fra backend");
+    // Uten database: bruk testallergener
+    if (brukTestdata) {
+        return allergener;
     }
-    return svar.json();
+  const svar = await fetch(`${process.env.API_URL}/api/admin/allergens`, {
+    cache: "no-store",
+  });
+  if (!svar.ok) {
+    throw new Error("Kunne ikke hente allergener fra backend");
+  }
+  return svar.json();
 }
